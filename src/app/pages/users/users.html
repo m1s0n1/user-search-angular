@@ -1,0 +1,36 @@
+<div class="container">
+  <!-- Главный контейнер -->
+
+  <h1>User Search</h1>
+  <!-- Заголовок -->
+
+  <input
+    type="text"
+    placeholder="Search by name or email"
+    [(ngModel)]="searchText"
+    (input)="searchUsers()"
+  />
+  <!-- Поле поиска -->
+
+  <p *ngIf="loading">Loading...</p>
+  <!-- Показываем, если loading true -->
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <!-- Показываем ошибку -->
+
+  <div *ngIf="!loading && filteredUsers.length === 0">No users found</div>
+  <!-- Если никого не нашли -->
+
+  <div class="card" *ngFor="let user of filteredUsers">
+    <h2>{{ user.name }}</h2>
+    <!-- Имя пользователя -->
+    <p><b>Username:</b> {{ user.username }}</p>
+    <!-- Ник -->
+    <p><b>Email:</b> {{ user.email }}</p>
+    <!-- Email -->
+    <p><b>Phone:</b> {{ user.phone }}</p>
+    <!-- Телефон -->
+    <p><b>Website:</b> {{ user.website }}</p>
+    <!-- Сайт -->
+  </div>
+</div>
